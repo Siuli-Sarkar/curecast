@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Medications for {{ disease }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css">
+</head>
+<style>
+    /* Custom styles for medication cards page */
+   
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+body {
+    background-image: url("/static/img6.jpg");
+    font-family: "Roboto", sans-serif;
+}
+
+h2 {
+    font-weight: 600;
+    font-size: 2rem;
+    font-family:"Roboto", sans-serif;
+}
+
+h2 u {
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+}
+
+.card {
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.card-img-top {
+    height: 180px;
+    object-fit: contain;
+    padding: 15px;
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    color: #333;
+}
+
+.btn-sm {
+    font-weight: 500;
+    border-radius: 6px;
+    padding: 6px 12px;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-info {
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+}
+
+.btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+.btn-primary:hover,
+.btn-info:hover,
+.btn-success:hover {
+    filter: brightness(85%);
+}
+
+.alert-warning {
+    font-size: 1.1rem;
+    text-align: center;
+}
+
+a.btn-link {
+    font-size: 1rem;
+    text-decoration: none;
+    color: #007bff;
+}
+
+a.btn-link:hover {
+    text-decoration: underline;
+}
+.medshop_logo {
+  height: 28px;           
+  width: 28px;
+  border-radius: 50%;     
+  object-fit: cover;      
+  margin-right: 8px;
+  vertical-align: middle;
+  display: inline-block;
+  background-color: white; 
+  box-shadow: 0 0 4px rgba(0,0,0,0.1); 
+  border: 1px solid #ddd;  
+}
+
+
+
+</style>
+<body >
+
+<div class="container mt-5">
+    <h2 class="mb-4">Medications for <u style="color: blue;">{{ disease }}</u></h2>
+
+    {% if medications %}
+        <div class="row">
+            {% for med in medications %}
+            <div class="col-md-3 mb-3">
+                <div class="card shadow-sm h-100">
+                    <img src="/static/medicine.png" class="card-img-top" alt="{{ med }}">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ med }}</h5>
+                        
+                        <div class="mt-auto d-grid gap-2">
+                            <a href="https://www.1mg.com/search/all?name={{ med | urlencode }}" target="_blank" class="btn btn-info btn-sm">  <img class="medshop_logo" src="/static/1mg.png" alt="1mg" class="btn-logo" />View on 1mg</a>
+                            <a href="https://www.netmeds.com/catalogsearch/result?q={{ med | urlencode }}" target="_blank" class="btn btn-primary btn-sm"><img class="medshop_logo" src="/static/netmed.png" alt="1mg" class="btn-logo" />View on Netmeds</a>
+                            <a href="https://www.apollopharmacy.in/search-medicines/{{ med | urlencode }}" target="_blank" class="btn btn-success btn-sm"><img class="medshop_logo" src="/static/apollo.png" alt="1mg" class="btn-logo" />View on Apollo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-warning">No medication data available for {{ disease }}.</div>
+    {% endif %}
+
+    <a href="/dashboard" class="btn btn-link mt-4">← Back to Dashboard</a>
+</div>
+
+</body>
+</html>
